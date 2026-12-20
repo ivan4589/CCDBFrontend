@@ -22,7 +22,7 @@ async function renew(observed:number){
 }
 export async function api<T=Row>(path:string,method='GET',body?:unknown,protectedRequest=false):Promise<T>{
  const observed=generation;let r=await raw(path,method,body);
- if(r.status===401&&protectedRequest){await renew(observed);r=await raw(path,method,body);}
+ if(r.status===401&&protectedRequest&&method==='GET'){await renew(observed);r=await raw(path,method,body);}
  return decode<T>(r);
 }
 export async function download(id:string){const observed=generation;let r=await raw('/members/documents/'+encodeURIComponent(id)+'/download');if(r.status===401){await renew(observed);r=await raw('/members/documents/'+encodeURIComponent(id)+'/download');}if(!r.ok)throw new ApiError(r.status,'Documento no disponible');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='documento.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
