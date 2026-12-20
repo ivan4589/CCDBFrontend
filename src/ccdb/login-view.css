@@ -52,3 +52,20 @@
 .login-register a{margin-left:4px}
 @media(max-width:1023px){.ccdb-login{grid-template-columns:1fr}.login-institution{min-height:320px;padding:32px}.login-message{margin:16px 0;max-width:640px}.login-illustration{width:min(100%,300px)}.login-main{padding:32px 24px 48px}}
 @media(max-width:600px){.login-institution{padding:20px;min-height:0;gap:12px}.login-brand strong{font-size:18px}.login-message{margin:8px 0;gap:8px}.login-message h1{font-size:30px}.login-message .slogan{font-size:26px}.login-illustration,.login-message ul,.login-institution-footer{display:none}.login-message p{font-size:14px}.login-main{padding:20px 16px 32px}.login-wrap{gap:12px}.login-card{padding:20px;gap:20px}.login-card h2{font-size:26px}.login-options{gap:2px}.login-toolbar .theme-control select{max-width:120px}}
+
+/* Registration shares the same institutional shell and semantic theme. */
+.ccdb-registration .login-wrap{width:min(100%,660px)}
+.ccdb-registration .login-card{gap:18px}
+.registration-form{gap:16px}
+.registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.registration-wide{grid-column:1/-1}
+.registration-grid .login-field{min-width:0}
+.registration-grid .login-input input{min-width:0}
+.registration-grid .login-input input.registration-password{padding-right:46px}
+.registration-hints{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:12px;color:var(--ccdb-text-secondary)}
+.registration-hints .is-valid{color:var(--ccdb-success-text);font-weight:600}
+.registration-age{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:12px;background:var(--ccdb-info-bg);color:var(--ccdb-heading)}
+.registration-age svg{flex-shrink:0;margin-top:2px}.registration-age p{margin:0;font-size:13px;line-height:1.5;color:inherit}
+.registration-consent{align-items:flex-start;min-height:0}.registration-consent input{flex-shrink:0;margin-top:2px}.registration-consent a{color:var(--ccdb-heading);text-decoration:underline;font-weight:600}
+@media(min-width:1024px){.ccdb-registration .login-institution{position:sticky;top:0;height:100dvh;min-height:0;overflow:auto}.ccdb-registration .login-main{padding:24px clamp(20px,3vw,44px)}}
+@media(max-width:600px){.registration-grid{grid-template-columns:1fr}.registration-wide{grid-column:auto}}
