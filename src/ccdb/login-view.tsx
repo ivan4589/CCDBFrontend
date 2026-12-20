@@ -7,16 +7,16 @@ import { ThemeControl } from './theme';
 import { media } from './media';
 import './login-view.css';
 
-export function LoginView({children,challenge}:{children:ReactNode;challenge:boolean}){
+export function LoginView({children,challenge=false,registration=false}:{children:ReactNode;challenge?:boolean;registration?:boolean}){
  const [missing,setMissing]=useState(false);
- return <main className="ccdb-login">
+ return <main className={registration?"ccdb-login ccdb-registration":"ccdb-login"}>
  <aside className="login-institution">
  <img className="login-watermark" src={media.logo} alt="" aria-hidden="true" onError={e=>{e.currentTarget.hidden=true;}}/>
  <div className="login-brand"><Brand/><div><strong>CENTRO CULTURAL DON BOSCO</strong><small>Bolivia · Sistema Web Integral</small></div></div>
  <div className="login-message">{!missing&&<img className="login-illustration" src={media.login} alt="Centro Cultural Don Bosco" onError={()=>setMissing(true)}/>}<h1>Un espacio para crecer y servir</h1><p className="slogan">Más que un servicio, una Familia</p><p>Accede a tus cursos, convocatorias de voluntariado y gestión institucional en un entorno seguro y diseñado para nuestra comunidad.</p><ul><li><ShieldCheck size={18} aria-hidden="true"/> Sesión protegida y control de acceso por roles</li><li><KeyRound size={18} aria-hidden="true"/> Verificación en dos pasos compatible con Google Authenticator</li></ul></div>
  <footer className="login-institution-footer"><span>© {new Date().getFullYear()} Centro Cultural Don Bosco</span><span>Bolivia</span></footer>
  </aside>
- <section className="login-main"><div className="login-wrap"><div className="login-toolbar"><Link to="/"><ArrowLeft size={17}/> Volver al inicio</Link><ThemeControl/></div><section className="login-card" aria-labelledby="login-heading"><header><h2 id="login-heading">{challenge?'Verificación en dos pasos':'Bienvenido de nuevo'}</h2><p>{challenge?'Introduce tu código de autenticación para continuar.':'Ingresa tus credenciales para acceder al portal del CCDB.'}</p></header>{children}{!challenge&&<footer className="login-register">¿Aún no tienes cuenta? <Link to="/registro">Crear cuenta</Link></footer>}</section></div></section>
+ <section className="login-main"><div className="login-wrap"><div className="login-toolbar"><Link to="/"><ArrowLeft size={17}/> Volver al inicio</Link><ThemeControl/></div><section className="login-card" aria-labelledby="login-heading"><header><h2 id="login-heading">{registration?'Crea tu cuenta':challenge?'Verificación en dos pasos':'Bienvenido de nuevo'}</h2><p>{registration?'Completa tus datos para formar parte de nuestra comunidad.':challenge?'Introduce tu código de autenticación para continuar.':'Ingresa tus credenciales para acceder al portal del CCDB.'}</p></header>{children}{!challenge&&<footer className="login-register">{registration?<>¿Ya tienes una cuenta? <Link to="/login">Iniciar sesión</Link></>:<>¿Aún no tienes cuenta? <Link to="/registro">Crear cuenta</Link></>}</footer>}</section></div></section>
  </main>;
 }
 type Credentials={correo:string;contrasena:string;recordar:boolean};
