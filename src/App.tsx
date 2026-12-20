@@ -1,54 +1,7 @@
-import { CheckCircle2, Monitor } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
-function App() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-6">
-      <Card className="w-full max-w-lg shadow-lg">
-        <CardHeader className="text-center">
-          <Monitor className="mx-auto mb-4 h-12 w-12 text-blue-700" />
-
-          <CardTitle className="text-2xl font-bold text-slate-900">
-            Centro Cultural Don Bosco
-          </CardTitle>
-
-          <p className="text-sm text-slate-500">
-            Sistema Integral de Gestión Institucional
-          </p>
-        </CardHeader>
-
-        <CardContent className="space-y-5">
-          <div className="flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 p-4">
-            <CheckCircle2 className="h-6 w-6 text-green-700" />
-
-            <div>
-              <p className="font-semibold text-green-800">
-                Frontend operativo
-              </p>
-
-              <p className="text-sm text-green-700">
-                React, TypeScript y Tailwind CSS.
-              </p>
-            </div>
-          </div>
-
-          <Button className="w-full bg-blue-700 hover:bg-blue-800">
-            Sistema CCDB — Desarrollo
-          </Button>
-
-          <p className="text-center text-xs text-slate-500">
-            Versión inicial 0.0.1
-          </p>
-        </CardContent>
-      </Card>
-    </main>
-  )
-}
-
-export default App
+import { BrowserRouter,Routes,Route,Navigate,Link,Outlet } from 'react-router-dom';
+import { SessionProvider,useSession } from './ccdb/session';
+import { PublicShell,Landing,PublicPage } from './ccdb/public';
+import { AuthPage } from './ccdb/auth';
+import { Workspace,Dashboard,WorkspacePage } from './ccdb/workspace';
+function Protected({limited=false}:{limited?:boolean}){const s=useSession();if(s.loading)return <main className="empty">Comprobando sesión…</main>;if(!s.me)return <Navigate to="/login" replace/>;if(s.me.mfaEnrollmentRequired&&!limited)return <Navigate to="/mfa" replace/>;return <Outlet/>;}
+export default function App(){return <BrowserRouter><SessionProvider><Routes><Route element={<PublicShell/>}><Route index element={<Landing/>}/>{['cursos','convocatorias','noticias','nosotros','areas','contacto','privacidad'].map(k=><Route key={k} path={k} element={<PublicPage kind={k}/>}/>)}{['curso','convocatoria','publicacion'].map(k=><Route key={k} path={k+'/:id'} element={<PublicPage kind={k}/>}/>)}</Route>{['login','registro','verificar','verificado','recuperar','restablecer','google','restringido'].map(k=><Route key={k} path={k} element={<AuthPage kind={k}/>}/>)}<Route element={<Protected limited/>}><Route path="mfa" element={<AuthPage kind="mfa"/>}/></Route><Route element={<Protected/>}><Route path="vincular" element={<AuthPage kind="vincular"/>}/><Route path="panel" element={<Workspace/>}><Route index element={<Dashboard/>}/><Route path=":kind/:id?" element={<WorkspacePage/>}/></Route></Route><Route path="*" element={<main className="empty"><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></main>}/></Routes></SessionProvider></BrowserRouter>}
