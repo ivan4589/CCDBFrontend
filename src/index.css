@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 @import "./ccdb/style.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -129,3 +128,5 @@
     @apply font-sans;
     }
 }
+/* Keep shared UI components consistent with the CCDB semantic palette. */
+:root, :root.dark { --background:var(--paper); --foreground:var(--ink); --card:var(--ccdb-surface); --card-foreground:var(--ink); --popover:var(--ccdb-surface); --popover-foreground:var(--ink); --muted:var(--neutral); --muted-foreground:var(--ccdb-text-secondary); --border:var(--line); --input:var(--ccdb-input-border); --secondary:var(--neutral); --secondary-foreground:var(--ink); --primary:#C20F3B; --primary-foreground:#fff; --ring:var(--ccdb-accent-text); --accent:var(--ccdb-info-bg); --accent-foreground:var(--ccdb-heading); }
