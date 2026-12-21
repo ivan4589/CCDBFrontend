@@ -1,4 +1,4 @@
-import { useDemoStatus,DemoAdmin,DemoMember } from './demo';
+import { useDemoStatus,DemoMember } from './demo';
 import { ThemeControl } from './theme';
 import { roleNames } from './roles';
 import { useEffect,useState } from 'react';
