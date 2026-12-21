@@ -1,7 +1,7 @@
 const base=(import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/,'');
 export class ApiError extends Error { status:number; constructor(status:number,message:string){super(message);this.status=status;} }
 export type Row=Record<string,unknown>;
-export type Identity={id:string;correo:string;personaId:string;roles:string[];expedienteCompleto:boolean;mfaEnrollmentRequired:boolean};
+export type Identity={profile?:{nombres:string;apellidos:string;fecha_nacimiento?:string};id:string;correo:string;personaId:string;roles:string[];expedienteCompleto:boolean;mfaEnrollmentRequired:boolean};
 export type Grant={code:string;scope:string;unitId?:string;institutionId?:string};
 export type Permissions={roles:string[];director:boolean;permisos:Grant[]};
 async function raw(path:string,method='GET',body?:unknown){
