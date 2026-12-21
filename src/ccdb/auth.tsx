@@ -1,4 +1,4 @@
-import { PROFILE_VALIDATION } from './ccdb/profile-validation';
+import { PROFILE_VALIDATION } from './profile-validation';
 import { authPath,returnPath } from './return-path';
 import { LoginView,LoginForm,LoginGoogle } from './login-view';
 import { RegisterForm } from './register-view';
